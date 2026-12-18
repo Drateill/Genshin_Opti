@@ -10,6 +10,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "genshin-db": "^5.2.14"
+    "genshin-db": "^5.2.15"
   }
 }

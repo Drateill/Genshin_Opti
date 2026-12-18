@@ -2574,6 +2574,19 @@
     "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Figurines.png"
   },
   {
+    "key": "StarsealedEdict",
+    "name": {
+      "en": "Starsealed Edict",
+      "fr": "Édit d'astre secret"
+    },
+    "type": "catalyst",
+    "rarity": 5,
+    "subStatKey": "critDMG_",
+    "maxATK": 541.8,
+    "maxSubStatValue": 88.2,
+    "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Chernaya.png"
+  },
+  {
     "key": "SturdyBone",
     "name": {
       "en": "Sturdy Bone",

@@ -103,6 +103,8 @@ const STAT_KEY = {
   FIGHT_PROP_GRASS_ADD_HURT: 'dendro_dmg_',
 };
 
+const TRAVELER_NAMES = new Set(['Aether', 'Lumine']);
+
 const DMG_KEY_BY_ELEMENT = {
   ELEMENT_PYRO: 'pyro_dmg_',
   ELEMENT_HYDRO: 'hydro_dmg_',
@@ -218,11 +220,18 @@ const rawCharsEn = db.characters('names', { matchCategories: true, verboseCatego
 const rawCharsFr = byId(db.characters('names', { matchCategories: true, verboseCategories: true, resultLanguage: 'French' }));
 const characters = [];
 for (const c of rawCharsEn) {
-  if (c.elementType === 'ELEMENT_NONE') continue; // Traveler pre-element-choice entries; ambiguous GOOD key, skip
+  // Elementless characters come in two kinds:
+  //  - the Traveler (Aether/Lumine): pre-element-choice entries whose GOOD
+  //    key is per-element (TravelerAnemo, ...), ambiguous here, so skip;
+  //  - Miliastra Wonderland Manekins (Manekin/Manekina): genuinely
+  //    elementless, with a plain GOOD key — keep them with an empty dmgKey
+  //    (the backend treats "" as "no elemental DMG% bonus / no resonance").
+  const elementless = c.elementType === 'ELEMENT_NONE';
+  if (elementless && TRAVELER_NAMES.has(c.name)) continue;
   const weaponType = WEAPON_TYPE[c.weaponType];
-  const dmgKey = DMG_KEY_BY_ELEMENT[c.elementType];
+  const dmgKey = elementless ? '' : DMG_KEY_BY_ELEMENT[c.elementType];
   const specializedKey = STAT_KEY[c.substatType];
-  if (!weaponType || !dmgKey || !specializedKey) {
+  if (!weaponType || (!dmgKey && !elementless) || !specializedKey) {
     console.warn('skip character (unmapped enum):', c.name, c.weaponType, c.elementType, c.substatType);
     continue;
   }
